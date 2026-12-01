@@ -18,4 +18,4 @@ jobs:
       - name: Install Checkov
         run: pip install checkov
       - name: Scan the hardened Terraform
-        run: checkov -d fixed --framework terraform --soft-fail
+        run: checkov -d fixed --framework terraform --skip-check CKV2_AWS_62,CKV_AWS_144,CKV2_AWS_61,CKV_AWS_18
