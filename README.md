@@ -1,5 +1,7 @@
 # Terraform S3 Lab: scan, fix, prove
 
+[![Checkov](https://github.com/twistedsol/terraform-s3-lab/actions/workflows/checkov.yml/badge.svg)](https://github.com/twistedsol/terraform-s3-lab/actions/workflows/checkov.yml)
+
 I wrote a deliberately careless S3 bucket in Terraform, scanned it with Checkov, fixed it, and scanned it again.
 
 Part of my 30-day cloud-security challenge: **Scan it. Detect it. Harden it.** This is the "harden" part.
@@ -61,5 +63,18 @@ For a real bucket holding real data I would decide on each of these deliberately
 ## Next ideas
 
 - Install Terraform and run `terraform validate` and `terraform plan`.
+
+- ## Automatic check
+
+Every push and pull request runs Checkov on the `fixed/` folder through GitHub Actions (`.github/workflows/checkov.yml`). The badge at the top shows the latest result.
+
+Four findings are left on purpose, so the workflow skips them with `--skip-check`: event notifications (`CKV2_AWS_62`), cross-region replication (`CKV_AWS_144`), lifecycle configuration (`CKV2_AWS_61`) and access logging (`CKV_AWS_18`). With those four skipped, the run shows 16 passed and 0 failed. Any other finding is set up to fail the run.
+
+### What I learned
+
+- A green run with `--soft-fail` proves nothing, because it stays green whatever Checkov finds. Read the "Passed checks" line in the log.
+- Skipped checks are not run at all, so Checkov's "Skipped" count stays at 0.
+- Skipping a check should be a decision written down, not a way to hide a problem.
 - Add the access-logging bucket and see how the scan changes.
 - Run the same scan in GitHub Actions, like my other labs.
+     
